@@ -1109,7 +1109,35 @@ vec3 fn_pixel_content(vec2 coords) {
     //Halo
         if (DO_HALO == 1.0 ) {
             vec3 pixel_haloed = texture(halo_pass, coords).rgb;                
-            pixel_out.rgb = pixel_out.rgb + pixel_haloed * mix( dot_mat_or_pixelgrid, 1.0, HALO_VS_SCAN);            
+            pixel_out.rgb = pixel_out.rgb + pixel_haloed * mix( dot_mat_or_pixelgrid, 1.0, HALO_VS_SCAN);
+//pixel_out.rgb = pixel_haloed;
+
+            //pixel_haloed =  pixel_haloed * mix( dot_mat_or_pixelgrid, 1.0, HALO_VS_SCAN);
+
+
+            // pixel haloed deve essere applicato solo sul nero o giù di lì
+            // quindi pixel haloed diventa nero quando pixel_out è chiaro
+            //pixel_haloed = mix(pixel_haloed, vec3(0.0),  clamp(pixel_out.rgb*100.0, vec3(0),vec3(1))                  );
+
+            /*pixel_out.rgb = mix(pixel_out.rgb + pixel_haloed.rgb,
+                                pixel_out.rgb,
+                                pow(pixel_out.rgb,vec3(0.03))
+            );*/
+
+
+            /*vec3 pixel_out_legacy_result = pixel_out.rgb + pixel_haloed;
+
+            pixel_haloed = mix(pixel_haloed, pixel_haloed * (1-  pow(  clamp(pixel_out.rgb, vec3(0),vec3(1))      , vec3(0.25))   ) , SERVICE1);
+
+            pixel_out.rgb += pixel_haloed ;
+
+            float pixel_out_legacy_result_lum = dot(pixel_out_legacy_result, vec3(0.3));
+            float pixel_out_modern_result_lum = dot(pixel_out, vec3(0.3));
+            pixel_out *= pixel_out_legacy_result_lum / pixel_out_modern_result_lum;*/
+
+
+//
+
         }
 
     // Apply gamma out:

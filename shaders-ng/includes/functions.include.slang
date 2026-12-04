@@ -1269,20 +1269,17 @@ vec3 blur9_x_box1tap(sampler2D image, vec2 uv, vec2 sourcesize, float sharpness_
 vec3 blur_px(sampler2D smp, vec2 co, vec2 r) {
     const float D = 0.70710678;
     vec2 rD = r * D;
-    vec3 c = vec3(0.0);
-	#define KAIO_c1 1.0
-	#define KAIO_c2 1.0
-    c += (texture(smp, co + vec2( r.x,  0.0 )).rgb
+    vec3 c = texture(smp, co).rgb;
+    c +=  texture(smp, co + vec2( r.x,  0.0 )).rgb
         + texture(smp, co + vec2(-r.x,  0.0 )).rgb
         + texture(smp, co + vec2( 0.0,  r.y )).rgb
-        + texture(smp, co + vec2( 0.0, -r.y )).rgb) * KAIO_c1;
-
-    c += (texture(smp, co + vec2( rD.x,  rD.y)).rgb
+        + texture(smp, co + vec2( 0.0, -r.y )).rgb
+        + texture(smp, co + vec2( rD.x,  rD.y)).rgb
         + texture(smp, co + vec2(-rD.x, -rD.y)).rgb
         + texture(smp, co + vec2( rD.x, -rD.y)).rgb
-        + texture(smp, co + vec2(-rD.x,  rD.y)).rgb) * KAIO_c2;
+        + texture(smp, co + vec2(-rD.x,  rD.y)).rgb;
 
-    return c / (4.0 * KAIO_c1 + 4.0 * KAIO_c2);
+    return c / 9.0;
 }
 
 vec3 blur5_x(sampler2D image, vec2 uv, float sourcesize_x, float sharpness_x, float lod) {
