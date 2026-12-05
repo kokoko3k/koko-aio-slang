@@ -1679,7 +1679,7 @@ vec3 adaptive_strobe(vec3 c, float osc, sampler2D EstimateFPSSampler, vec2 edge_
 	vec3 str_adjusted = vec3(ADPT_STROBE_STR);
 
 	if (ADPT_STROBE_SELECTIVE == 1.0) {
-		vec3 strength_edge = fwidth(texture(edge_smp, edge_coords)).rgb;
+		vec3 strength_edge = fwidth(texture(edge_smp, edge_coords).rgb);
 		strength_edge = smoothstep(vec3(0.0),vec3(0.1), strength_edge);
 		str_adjusted *= strength_edge;
 	}
