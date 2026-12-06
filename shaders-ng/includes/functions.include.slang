@@ -1666,46 +1666,6 @@ vec3 strobe( vec3 c) {
 	}
 }
 
-
-vec3 adaptive_strobe(vec3 c, float osc, sampler2D EstimateFPSSampler, vec2 edge_coords, sampler2D edge_smp) {
-
-	#ifndef DO_ADPT_STROBE_PLUGIN
-        return c;
-	#endif
-
-	if (low_fps(EstimateFPSSampler) && (global.TotalSubFrames == 1.0))
-		return c;
-
-	vec3 str_adjusted = vec3(ADPT_STROBE_STR);
-
-	if (ADPT_STROBE_SELECTIVE == 1.0) {
-		vec3 strength_edge = fwidth(texture(edge_smp, edge_coords).rgb);
-		strength_edge = smoothstep(vec3(0.0),vec3(0.1), strength_edge);
-		str_adjusted *= strength_edge;
-	}
-
-
-
-	vec3 gain_adj =  mix(vec3(1.0), vec3(ADPT_STROBE_GAIN_ADJ),  str_adjusted);
-
-    c = clamp(c, vec3(0.0), vec3(1.0));
-	vec3 osc3 = vec3(osc);
-	if (osc > 0.0) {
-		osc3 = mix( osc3*gain_adj, osc3 * gain_adj * c, ADPT_STROBE_GAIN_ADJ_NODARK) ;
-	}
-
-	vec3 room = (0.5 - abs(0.5-c));
-	room = min(room, vec3(ADPT_STROBE_CEIL));
-		
-	c += room * osc3 * str_adjusted ;
-
-	vec3 gamma_adj = mix(vec3(1.0), vec3(ADPT_STROBE_GAMMA_ADJ), str_adjusted);
-	c = pow(c, vec3(gamma_adj));
-
-	return c;
-}
-
-
 vec3 adaptive_strobe_old( vec3 c) {
 	#define STRENGTH 0.1375; //effect strength
 	#define BRIGHT_BIAS 1.0 //brightness compensation
