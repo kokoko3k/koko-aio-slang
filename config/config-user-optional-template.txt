@@ -61,9 +61,16 @@
 
 // Disable last pass feedback? huge boost to fps.
 // some effects or plugins will not work, eg: adaptive strobe, delta render, 
-// fps halver, border fps halver, antighosting
+// fps halver, border fps halver, antighosting, possibly others.
 // #define DISABLE_LAST_FEEDBACK_PASS 
 
+
+
+// Uncommenting (remove leading //) the following, will cause ambientlight to update 
+// instantly when the viewport (the final window) changes aspect (resize,fullscreen switch)
+// However, it will also prevent a big performance increase on retroarch >1.22.2
+// disallowing to shave the final feedback pass from the chain.
+// #define PREVENT_AMBILIGHT_GLITCH_ON_VIEWPORT_CHANGE
 
 
 
@@ -76,10 +83,9 @@
                                         
 // #define DELTA_RENDER_CHECK_AREA      // Delta render area size.
                                         // Defaults to 1.0 if commented 
-
-
-
-
+                                        
+                                        
+                                        
 // Disallow texture wrapping as a shader parameter, comment to gain some performance.
 // But in that case the wrap mode has to be defined in the preset file.
 // #define DISALLOW_BG_IMAGE_TEXTURE_WRAP_IN_SHADER

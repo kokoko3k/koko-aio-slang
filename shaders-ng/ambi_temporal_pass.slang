@@ -103,11 +103,12 @@ void main() {
     }
 
     vViewport_changed_size = 0.0;
-    if (global.LAST_FEEDBACK_PASS_SIZE.xy !=
-        mix_step(global.FinalViewportSize.xy,global.FinalViewportSize.yx,vIs_rotated)
-    )
-        vViewport_changed_size = 1.0;
-
+    #ifdef PREVENT_AMBILIGHT_GLITCH_ON_VIEWPORT_CHANGE
+        if (global.LAST_FEEDBACK_PASS_SIZE.xy !=
+            mix_step(global.FinalViewportSize.xy,global.FinalViewportSize.yx,vIs_rotated)
+        )
+            vViewport_changed_size = 1.0;
+    #endif
 }
 
 #pragma stage fragment
@@ -276,9 +277,11 @@ vec4 pixel_sanitize(vec4 color_in) {
 
 
 bool scene_changed() {
-    //Prevent glitches when viewport size changes (instant update)
-    if (vViewport_changed_size == 1.0)
-        return true;
+    #ifdef PREVENT_AMBILIGHT_GLITCH_ON_VIEWPORT_CHANGE
+        //Prevent glitches when viewport size changes (instant update) on vulkan
+        if (vViewport_changed_size == 1.0)
+            return true;
+    #endif
 
 
     vec3 present_color = textureLod(colortools_and_ntsc_pass, vec2(0.5), 20.0).rgb;
