@@ -449,7 +449,6 @@ layout(set = 0, binding = 8)  uniform sampler2D bg_under;
 layout(set = 0, binding = 9)  uniform sampler2D bg_over;
 layout(set = 0, binding = 10) uniform sampler2D in_glow_pass_x;
 layout(set = 0, binding = 11) uniform sampler2D in_glow_pass;
-layout(set = 0, binding = 14) uniform sampler2D in_glow_passFeedback;
 layout(set = 0, binding = 12) uniform sampler2D halo_pass;
 layout(set = 0, binding = 13) uniform sampler2D helper_pass;
 
