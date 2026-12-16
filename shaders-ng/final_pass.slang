@@ -1074,6 +1074,7 @@ vec3 fn_pixel_content(vec2 coords) {
 
     vec2 warp2=vec2(0.0);
     //Sharper sampling
+    /*
         float AMOUNT = SERVICE1;
         vec2 warp_sine = sin(2 * pi * params.OriginalSize.xy * coords.xy);
         if (AMOUNT <= 0.5) { // approach sine till 0.5
@@ -1083,7 +1084,7 @@ vec3 fn_pixel_content(vec2 coords) {
             warp2 = pow(abs(warp_sine), vec2(p))  * sign(warp_sine) ;
         }
         warp2 = warp2 * global.upscale_passSize.zw * 0.25;
-
+    */
 
     //#define USE_QUILEZ
     #ifdef USE_QUILEZ
