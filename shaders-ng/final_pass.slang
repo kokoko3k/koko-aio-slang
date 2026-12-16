@@ -1071,11 +1071,25 @@ vec3 fn_pixel_content(vec2 coords) {
     
     coords += warpedglow.xy;
 
-    //#define USE_QUILEZ   
+
+    vec2 warp2=vec2(0.0);
+    //Sharper sampling
+        float AMOUNT = SERVICE1;
+        vec2 warp_sine = sin(2 * pi * params.OriginalSize.xy * coords.xy);
+        if (AMOUNT <= 0.5) { // approach sine till 0.5
+            warp2=mix(vec2(0.0), warp_sine, AMOUNT*2.0 );
+        } else { // past 0.5, use steeper curves
+            float p = 1.0 - 1.98 * (AMOUNT - 0.5);
+            warp2 = pow(abs(warp_sine), vec2(p))  * sign(warp_sine) ;
+        }
+        warp2 = warp2 * global.upscale_passSize.zw * 0.25;
+
+
+    //#define USE_QUILEZ
     #ifdef USE_QUILEZ
         vec3 pixel_out = texture(in_glow_pass, coords_QULEZ(coords, global.upscale_passSize)).rgb;
     #else
-        vec3 pixel_out = texture(in_glow_pass, coords).rgb;
+        vec3 pixel_out = texture(in_glow_pass, coords + warp2).rgb;
     #endif
         
     float dot_mat_or_pixelgrid = 1.0; //init dot grid or scanline mask to 1.0
