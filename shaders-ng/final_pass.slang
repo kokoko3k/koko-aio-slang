@@ -1102,7 +1102,7 @@ vec3 fn_pixel_content(vec2 coords) {
         if (CRISP_SAMPLING <= 1.0)
             warp2 = warp_sine * CRISP_SAMPLING;
         else
-            warp2 = sign(warp_sine) * pow(abs(warp_sine), vec2(2.01 - CRISP_SAMPLING));
+            warp2 = sign(warp_sine) * pow(abs(warp_sine), vec2(2.05 - CRISP_SAMPLING));
 
         warp2 *= global.upscale_passSize.zw * 0.25;
     }
