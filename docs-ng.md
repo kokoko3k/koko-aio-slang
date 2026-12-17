@@ -260,6 +260,12 @@ However nice effects may be obtained (eg: with vector games). <br>
         nearby pixels, thereby altering their "Warped" shape.
 
 
+**Use a crisper image sampling tecnique:**<br>
+    It will make the picture sharper, approaching a nearest sampling for values near 1.0.
+    Higher values could produce aliasing, so my advice is to stay around 0.7 for a sharp picture.
+    Very useful for low resolution content like handhelds emulation.
+
+        
 **Tate mode (use horizontal scanlines):**<br>
     Rotates (or not) mask and scanlines by 90°<br>
     
