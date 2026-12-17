@@ -1099,19 +1099,16 @@ vec3 fn_pixel_content(vec2 coords) {
     if (CRISP_SAMPLING > 0.0) {
         vec2 warp_sine = sin(2.0 * pi * params.OriginalSize.xy * coords.xy);
 
-        if (CRISP_SAMPLING <= 0.5)
-            warp2 = warp_sine;
+        if (CRISP_SAMPLING <= 1.0)
+            warp2 = warp_sine * CRISP_SAMPLING;
         else
-            warp2 = sign(warp_sine) * pow(abs(warp_sine), vec2(2.05 - CRISP_SAMPLING));
+            warp2 = sign(warp_sine) * pow(abs(warp_sine), vec2(2.01 - CRISP_SAMPLING));
 
-        warp2 *= global.upscale_passSize.zw * 0.25 * CRISP_SAMPLING;
+        warp2 *= global.upscale_passSize.zw * 0.25;
     }
-
-
 
     vec3 pixel_out = texture(in_glow_pass, coords + warp2).rgb;
 
-        
     float dot_mat_or_pixelgrid = 1.0; //init dot grid or scanline mask to 1.0
     
     //Pixel grid
