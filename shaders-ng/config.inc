@@ -54,6 +54,7 @@ layout(std140, set = 0, binding = 0) uniform UBO {
 	float BEZEL_RFL_ZOOM;
 	float IN_GLOW_WARPSHARP_X;
 	float DO_DOT_MATRIX;
+	float CRISP_SAMPLING;
 	float DO_HALO;
 	float HALO_VS_SCAN;
 	float GAMMA_OUT;
@@ -425,7 +426,6 @@ layout(std140, set = 0, binding = 0) uniform UBO {
 #pragma parameter LABEL0005 " " 0 0 0 1
 
 
-
 // Input Blur / light glowing
 #pragma parameter DO_IN_GLOW                "★ Glow/Blur enable? (gl) ==>"	 					0.0	0.0 1.0 1.0
 #pragma parameter IN_GLOW_BIAS              "        Glow to blur bias (Ignored with Fake transparencie)"	1.0     0.0 1.0 0.1
@@ -437,6 +437,11 @@ layout(std140, set = 0, binding = 0) uniform UBO {
 #pragma parameter IN_GLOW_WARPSHARP_Y       "        Warped glow Y"                      0.4  0.0  2.0 0.05
 #pragma parameter IN_GLOW_WARPSHARP_GAMMA   "        Warped glow dynamics (1.0=linear)"  1.0  0.2 1.0 0.05
 #pragma parameter LABEL0011 " " 0 0 0 1
+
+
+
+#pragma parameter CRISP_SAMPLING		"★ Use a crisper image sampling tecnique (cr)"		0.0		0.0 2.0 0.1
+#pragma parameter LABEL0113 " " 0 0 0 1
 
 
 

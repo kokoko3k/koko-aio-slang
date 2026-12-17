@@ -227,11 +227,6 @@
 // #define DO_FXAA  0.0                 // ★ Antialiasing enable ? 
 
 
-// #define DO_RF_NOISE  0.0             // ★ (RF) Noise enable?
-// #define RF_NOISE_STRENGTH  0.05      //         Strength
-// #define RF_NOISE_SPARK     0.07      //         Snow noise
-
-
 // #define DO_DEDITHER  0.0             // ★ Dedither enable? (not with NTSC artifacts) 
 // #define DEDITHER_TRESHMAX  1.2       //         Sensitivity
 // #define DEDITHER_STRENGTH  0.8       //         Basic search strength
@@ -281,9 +276,12 @@
 // #define EDGE_DEFOCUS_AREA_INV 0.4      // Focused Area
 
 
-// #define SHIFT_R  -20.0              //         Red offset
-// #define SHIFT_G  0.0                //         Green offset
-// #define SHIFT_B  20.0               //         Blue offset
+// #define RESSWITCH_SYNC_SPEED 0.8     // ★ Resync speed when core resolution changes
+
+
+// #define DO_RF_NOISE  0.0             // ★ (RF) Noise enable?
+// #define RF_NOISE_STRENGTH  0.05      //         Strength
+// #define RF_NOISE_SPARK     0.07      //         Snow noise
 
 
 // #define DO_IN_GLOW  1.0             // ★ Glow/Blur enable?
@@ -296,12 +294,9 @@
 // #define IN_GLOW_WARPSHARP_Y 0.4     //         Warped glow (Y)
 // #define IN_GLOW_WARPSHARP_GAMMA 1.0 //         Warped glow dynamics (1.0=linear)
 
+// #define CRISP_SAMPLING 1.0          // ★ Use a crisper image sampling tecnique
 
 // #define TATE  1.0                   // ★ Tate mode (0:disabled 1:auto 2:forced)
-
-
-// #define RESSWITCH_SYNC_SPEED 0.8   // ★ Resync speed when core resolution changes
-
 
 // #define MIN_LINES_INTERLACED  380.0     //     . Consider Hi-Resolution above # lines (0=never):
 // #define PIXELGRID_INTR_PAST_FIELD  0.0   //    . Real interlace (display previous field)"    0.0 0.0 1.0 0.1

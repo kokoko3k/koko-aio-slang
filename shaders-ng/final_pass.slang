@@ -1072,26 +1072,45 @@ vec3 fn_pixel_content(vec2 coords) {
     coords += warpedglow.xy;
 
 
-    vec2 warp2=vec2(0.0);
+
     //Sharper sampling
     /*
         float AMOUNT = SERVICE1;
         vec2 warp_sine = sin(2 * pi * params.OriginalSize.xy * coords.xy);
         if (AMOUNT <= 0.5) { // approach sine till 0.5
-            warp2=mix(vec2(0.0), warp_sine, AMOUNT*2.0 );
+            //warp2=mix(vec2(0.0), warp_sine, AMOUNT*2.0 );
+            //warp2 = warp_sine * (AMOUNT * 2.0);
+            //If we let AMOUNT go from 0 to 2.0:
+            warp2 = warp_sine * AMOUNT;
         } else { // past 0.5, use steeper curves
-            float p = 1.0 - 1.98 * (AMOUNT - 0.5);
-            warp2 = pow(abs(warp_sine), vec2(p))  * sign(warp_sine) ;
+            //float p = 1.0 - 1.98 * (AMOUNT - 0.5);
+            //float p = 1.99 - 1.98 * AMOUNT;
+            //If we let AMOUNT go from 0 to 2.0:
+            float p = 2.01 - AMOUNT; //minimal error on exponent, not important.
+            warp2 = sign(warp_sine) * pow(abs(warp_sine), vec2(p)) ;
+
         }
         warp2 = warp2 * global.upscale_passSize.zw * 0.25;
     */
 
-    //#define USE_QUILEZ
-    #ifdef USE_QUILEZ
-        vec3 pixel_out = texture(in_glow_pass, coords_QULEZ(coords, global.upscale_passSize)).rgb;
-    #else
-        vec3 pixel_out = texture(in_glow_pass, coords + warp2).rgb;
-    #endif
+    //Sharper sampling, minimal/optimized form:
+
+    vec2 warp2 = vec2(0.0);
+    if (CRISP_SAMPLING > 0.0) {
+        vec2 warp_sine = sin(2.0 * pi * params.OriginalSize.xy * coords.xy);
+
+        if (CRISP_SAMPLING <= 0.5)
+            warp2 = warp_sine;
+        else
+            warp2 = sign(warp_sine) * pow(abs(warp_sine), vec2(2.05 - CRISP_SAMPLING));
+
+        warp2 *= global.upscale_passSize.zw * 0.25 * CRISP_SAMPLING;
+    }
+
+
+
+    vec3 pixel_out = texture(in_glow_pass, coords + warp2).rgb;
+
         
     float dot_mat_or_pixelgrid = 1.0; //init dot grid or scanline mask to 1.0
     

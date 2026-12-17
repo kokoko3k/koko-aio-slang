@@ -273,6 +273,10 @@
     #define IN_GLOW_SHOW_ARTF_MASK  global.IN_GLOW_SHOW_ARTF_MASK
 #endif
 
+#ifndef CRISP_SAMPLING
+    #define CRISP_SAMPLING global.CRISP_SAMPLING
+#endif
+
 #ifndef DO_HALO
     #define DO_HALO		global.DO_HALO
 #endif
