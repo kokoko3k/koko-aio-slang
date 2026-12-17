@@ -537,7 +537,7 @@ layout(std140, set = 0, binding = 0) uniform UBO {
 #pragma parameter HALO_SHARPNESS      "     Sharpness"					3.00	0.05   7.0 0.05
 #pragma parameter HALO_GAMMA          "     Gamma in: Higher -> less halo on dark colors"	2.0 	1.0  10.0 0.05
 #pragma parameter HALO_GAMMA_OUT      "     Gamma out"	 1.0	0.25  4.0 0.05
-#pragma parameter HALO_VS_SCAN        "     Light scanlines and dot grid gaps"				0.0	0.0  1.0  0.01
+#pragma parameter HALO_VS_SCAN        "     Light scanline gaps"				0.0	0.0  1.0  0.01
 #pragma parameter LABEL0021 " " 0 0 0 1
 
 

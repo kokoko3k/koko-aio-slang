@@ -526,13 +526,12 @@ However nice effects may be obtained (eg: with vector games). <br>
     Gamma out
         Post-gamma correction applied to the halo.
     
-    Light up scanline gaps and dot grid gaps too:
+    Light up scanline gaps:
         Theoretically Halo has to be applied
         "over" everything, because that is the way it works in nature.
         But you can choose to cheat and prefer to see more scanlines gaps, instead.
         Do this if you like much more pronunced scanlines, even at the
         cost of some graphical artifacts visible on high contrasted areas.
-        The same apply for the grid emulated via dot matrix emulation feature.
  
 **Bloom/Halation:**<br>
     Acts like Halo, but affects a much wider area and is more configurable.<br>

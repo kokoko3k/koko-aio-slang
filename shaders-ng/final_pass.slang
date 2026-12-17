@@ -1133,8 +1133,6 @@ vec3 fn_pixel_content(vec2 coords) {
     //Dot mask
         if (DO_DOT_MATRIX == 1.0) {
             vec4 pixel_dotmat = fn_pixel_dotmat(coords, pixel_out.rgb);
-            //grid mask only is needed by halo to selectively light the grid.
-                dot_mat_or_pixelgrid = pixel_dotmat.a;
             //rgb channel goes to pixel_out
             pixel_out.rgb = pixel_dotmat.rgb;
         }

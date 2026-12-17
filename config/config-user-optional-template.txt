@@ -364,7 +364,7 @@
 // #define HALO_SHARPNESS  6.5     //        Sharpness
 // #define HALO_GAMMA  2.0         //        Gamma in: Higher -> less halo on dark colors
 // #define HALO_GAMMA_OUT  1.0     //        Gamma out
-// #define HALO_VS_SCAN  0.7       //        Light up scanline gaps and dot grid gaps too
+// #define HALO_VS_SCAN  0.7       //        Light up scanline gaps
 
 
 // #define DO_BLOOM  1.0             // ★ Bloom enable?
