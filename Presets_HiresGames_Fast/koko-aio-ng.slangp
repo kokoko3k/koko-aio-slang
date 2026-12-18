@@ -199,7 +199,7 @@ float_framebuffer5 = true
 // float_framebuffer here is needed to avoid visible bandings
 // check flycast:D.O.A. intro.
 float_framebuffer6 = true
-        wrap_mode6 = "clamp_to_border"
+        wrap_mode6 = "clamp_to_edge"
 
 
 
