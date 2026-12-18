@@ -502,11 +502,14 @@ However nice effects may be obtained (eg: with vector games). <br>
             0: display is always slow to refresh (Game gear)
             1: display is slow to refresh bright pixels (??)
             2: display is slow to refresh dark pixels (Game Boy)
-    Diorama/Shadow strength:
+    Diorama/Shadow strength
+        (WARNING: activating this effect will disable halo effect)
         Emulates the typical diorama effect seen on Gameboy mono handhelds
         casted by on the underlying screen.
         Shadow offset:
-            Moves the shadow left or right.
+            Moves the shadow bottom left or bottom right.
+        Shadow sharpness:
+            Controls the blurriness of the casted shadow.
         
 **Halo:**<br>
     Emulates the effect of the brighter pixels reflected by the CRT glass<br>

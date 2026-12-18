@@ -194,9 +194,10 @@ void main() {
    if (DOT_C > 0.0)
       pixel_out.rgb = dotc(upscale_pass, pixel_out.rgb, vTexCoord, params.OriginalSize);
 
+   // shadow has been moved into halo and applied in final pass.
    //... and shift
-    if (DO_DOT_MATRIX == 1.0)
-        pixel_out.rgb = shadow(vTexCoord, upscale_pass, pixel_out.rgb);
+   // if (DO_DOT_MATRIX == 1.0)
+   //     pixel_out.rgb = shadow(vTexCoord, upscale_pass, pixel_out.rgb);
 
    pixel_out.rgb = max(vec3(0.0), pixel_out.rgb);  //make sure everything is over 0.0
 

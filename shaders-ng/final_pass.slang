@@ -1109,7 +1109,7 @@ vec3 fn_pixel_content(vec2 coords) {
 
     vec3 pixel_out = texture(in_glow_pass, coords + warp2).rgb;
 
-    float dot_mat_or_pixelgrid = 1.0; //init dot grid or scanline mask to 1.0
+    float scanlines_gap_mask = 1.0; //init dot grid or scanline mask to 1.0
     
     //Pixel grid
         if (DO_PIXELGRID == 1.0) {
@@ -1124,20 +1124,26 @@ vec3 fn_pixel_content(vec2 coords) {
             */
             vec4 pixel_grid = fn_pixel_grid(coords, pixel_out.rgb, 0.0, vMax_inLum);
             //grid mask only is needed by halo to selectively light the grid.
-                dot_mat_or_pixelgrid = pixel_grid.a;
+                scanlines_gap_mask = pixel_grid.a;
                 pixel_out.rgb = pixel_grid.rgb;
         }
     //Dot mask
         if (DO_DOT_MATRIX == 1.0) {
+
+            if (DOT_M_SHADOW_STR > 0.0) { //use halo texture to draw diorama shadow.
+                vec3 pixel_shadow = texture(halo_pass,coords).rgb;
+                pixel_out.rgb =  pixel_out.rgb  - max( ( pixel_out.rgb  - pixel_shadow), vec3(0.0) ) * DOT_M_SHADOW_STR;
+            }
+
             vec4 pixel_dotmat = fn_pixel_dotmat(coords, pixel_out.rgb);
             //rgb channel goes to pixel_out
             pixel_out.rgb = pixel_dotmat.rgb;
         }
 
     //Halo
-        if (DO_HALO == 1.0 ) {
+        if (DO_HALO == 1.0 && (DO_DOT_MATRIX+DOT_M_SHADOW_STR <= 1.0) ) { //disable halo when diorama is needed.
             vec3 pixel_haloed = texture(halo_pass, coords).rgb;                
-            pixel_out.rgb = pixel_out.rgb + pixel_haloed * mix( dot_mat_or_pixelgrid, 1.0, HALO_VS_SCAN);
+            pixel_out.rgb = pixel_out.rgb + pixel_haloed * mix( scanlines_gap_mask, 1.0, HALO_VS_SCAN);
         }
 
     // Apply gamma out:

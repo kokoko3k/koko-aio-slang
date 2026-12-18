@@ -348,14 +348,15 @@
 // #define PIXELGRID_SHADOWMASK_SHIFT 1.0  //            . Phosphor height 
 
 
-// #define DO_DOT_MATRIX  0.0     // ★  Dot matrix emulation enable? (NOT with scanlines!)
-// #define DOT_M_G_STR  0.0       //         Grid strength	
-// #define DOT_M_G_TRESH  1.1     //            . Paint on bright (<0 on black)
-// #define DOT_M_G_BRT  0.0       //            . Grid brightness
-// #define DOT_M_G_SHARP  0.0     //            . Grid sharpness (0.0 for auto)
-// #define DOT_M_MBLUR_STR  0.45  //         Ghosting
-// #define DOT_M_MBLUR_MODE  0.0  //            . Apply on: both,white,black
-// #define DOT_M_SHADOW_OFF  0.0  //            . Shadow offset
+// #define DO_DOT_MATRIX  0.0         // ★  Dot matrix emulation enable? (NOT with scanlines!)
+// #define DOT_M_G_STR  0.0           //         Grid strength
+// #define DOT_M_G_TRESH  1.1         //            . Paint on bright (<0 on black)
+// #define DOT_M_G_BRT  0.0           //            . Grid brightness
+// #define DOT_M_G_SHARP  0.0         //            . Grid sharpness (0.0 for auto)
+// #define DOT_M_MBLUR_STR  0.45      //         Ghosting
+// #define DOT_M_MBLUR_MODE  0.0      //            . Apply on: both,white,black
+// #define DOT_M_SHADOW_SHARPNESS 3.0 //            . Shadoe sharpness
+// #define DOT_M_SHADOW_OFF  0.0      //            . Shadow offset
 
 
 // #define DO_HALO  1.0            // ★ Halo enable?

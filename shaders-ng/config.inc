@@ -97,8 +97,6 @@ layout(std140, set = 0, binding = 0) uniform UBO {
 	float EDGE_DEFOCUS;
 	float EDGE_DEFOCUS_AREA_INV;
 	float EDGE_DEFOCUS_DO_BLUR;
-	float DOT_M_G_TRESH;
-	float DOT_M_G_STR;
 	float BEZEL_FRAME_ZOOM;
 	float BEZEL_USE_STRAIGHT;
 	float BEZEL_SPCL_STRENGTH;
@@ -122,7 +120,9 @@ layout(std140, set = 0, binding = 0) uniform UBO {
 	float BACKDROP_OFFX;
 	float BACKDROP_OFFY;
 	float BACKDROP_ZOOM;
-
+	float DOT_M_G_TRESH;
+	float DOT_M_G_STR;
+	float DOT_M_SHADOW_SHARPNESS;
 	float LCD_ANTIGHOSTING;
 	float LCD_ANTIGHOSTING_CEIL;
 	float ADPT_STROBE_STR;
@@ -201,8 +201,6 @@ layout(std140, set = 0, binding = 0) uniform UBO {
 	float TATE;
 	float DOT_M_G_SHARP;
 	float DOT_M_G_BRT;
-	float DOT_M_RGB_SHARP;
-	float DOT_M_RGB_STR;
 	float DOT_M_G_GAIN;
 	float DOT_M_MBLUR_STR;
 	float DOT_M_MBLUR_MODE;
@@ -516,15 +514,16 @@ layout(std140, set = 0, binding = 0) uniform UBO {
 
 
 // Dot matrix emulation
-#pragma parameter DO_DOT_MATRIX		"★  Dot matrix emulation enable? (NOT with scanlines!) ==>"	0.0 0.0 1.0 1.0
-#pragma parameter DOT_M_G_STR		"        Grid strength"					0.0 0.0 1.0 0.01
-#pragma parameter DOT_M_G_TRESH		"           . Paint on bright (<0 on black)"	1.1 -1.1 1.1 0.01
-#pragma parameter DOT_M_G_BRT		"           . Grid brightness"					0.0 0.0 1.0 0.01
-#pragma parameter DOT_M_G_SHARP		"           . Grid sharpness (0.0 for auto)"	0.0 0.0 20.0 0.25
-#pragma parameter DOT_M_MBLUR_STR	"        Ghosting"				0.45  0.0 0.9 0.05
-#pragma parameter DOT_M_MBLUR_MODE  "           . Apply on: both,white,black"	0.0  0.0 2.0 1.0
-#pragma parameter DOT_M_SHADOW_STR  "        Diorama/shadow strength"	0.0  0.0 1.0 0.01
-#pragma parameter DOT_M_SHADOW_OFF  "           . Shadow offset"								0.0  -2.0 2.0 0.05
+#pragma parameter DO_DOT_MATRIX		      "★  Dot matrix emulation enable? (NOT with scanlines!) ==>"	0.0 0.0 1.0 1.0
+#pragma parameter DOT_M_G_STR		      "        Grid strength"					    0.0 0.0 1.0 0.01
+#pragma parameter DOT_M_G_TRESH		      "           . Paint on bright (<0 on black)"	1.1 -1.1 1.1 0.01
+#pragma parameter DOT_M_G_BRT		      "           . Grid brightness"				0.0 0.0 1.0 0.01
+#pragma parameter DOT_M_G_SHARP		      "           . Grid sharpness (0.0 for auto)"	0.0 0.0 20.0 0.25
+#pragma parameter DOT_M_MBLUR_STR	      "        Ghosting"				0.45  0.0 0.9 0.05
+#pragma parameter DOT_M_MBLUR_MODE        "           . Apply on: both,white,black"	0.0  0.0 2.0 1.0
+#pragma parameter DOT_M_SHADOW_STR        "        Diorama/shadow strength ( ! Disables HALO ! )"	0.0  0.0 1.0 0.01
+#pragma parameter DOT_M_SHADOW_OFF        "           . Shadow offset"								0.0  -2.0 2.0 0.05
+#pragma parameter DOT_M_SHADOW_SHARPNESS  "           . Shadow sharpness"							3.00  0.05 7.0 0.05
 #pragma parameter LABEL0020 " " 0 0 0 1
 
 

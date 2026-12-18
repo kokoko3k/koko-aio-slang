@@ -7,38 +7,62 @@ layout(location = 0) in vec4 Position;
 layout(location = 1) in vec2 TexCoord;
 layout(location = 0) noperspective out vec2 vTexCoord;
 layout(location = 1) flat out vec2 vHALO_SHARPNESS;
-layout(location = 2) flat out float vHALO_POWER;
+layout(location = 3) flat out float vHALO_SHARPNESS_PASSTROUGH;
+layout(location = 4) flat out float vHALO_POWER;
 
 void main() {
     gl_Position = global.MVP * Position;
     vTexCoord = TexCoord;
+
+
+    float sharpness;
+
+    if (DO_DOT_MATRIX + DOT_M_SHADOW_STR > 1.0) {
+
+        //diorama has priority over halo, and disables/overrides it.
+        sharpness = DOT_M_SHADOW_SHARPNESS;
+        //Emulates shadowing for dot matrix screens like Gameboy
+        //offset is relative to source input size, scaled by the Gameboy mono resolution.
+        //vec2 off = vec2(DOT_M_SHADOW_OFF, abs(DOT_M_SHADOW_OFF)) * -params.OriginalSize.zw * 0.25 * params.OriginalSize.xy/vec2(160,144);
+        //simplifies to this:
+        vTexCoord -= vec2(DOT_M_SHADOW_OFF, abs(DOT_M_SHADOW_OFF))/vec2(640,567);
+        vHALO_SHARPNESS_PASSTROUGH = DOT_M_SHADOW_SHARPNESS;
+
+    } else {
+
+        //normal halo processing
+        sharpness = HALO_SHARPNESS;
+
+        vHALO_SHARPNESS_PASSTROUGH = HALO_SHARPNESS;
+
+    }
+
+
     //Shift texel coord to optimize blurring.
     //inverted the previous pass shift.
-        float m = map_range(HALO_SHARPNESS, 0.0, GLOW_SHARP_MAX, 0.0, 1.0);
+        float m = map_range(sharpness, 0.0, GLOW_SHARP_MAX, 0.0, 1.0);
         vTexCoord += mix( params.SourceSize.zw*0.5, vec2(0.0), m);
         
     //Adapt to the old params range
-        vHALO_SHARPNESS = vec2(GLOW_SHARP_MAX - HALO_SHARPNESS);
+        vHALO_SHARPNESS = vec2(GLOW_SHARP_MAX - sharpness);
         vHALO_SHARPNESS = vHALO_SHARPNESS/7.5;
 
-            
-            
+    // manage high pparameter precision
+        if (HALO_POWER >= 0.0)
+            vHALO_POWER = HALO_POWER;
+                else
+            vHALO_POWER = -HALO_POWER/10.0;
+
     //Correct aspect
         vHALO_SHARPNESS = radius_blur_adapt(vHALO_SHARPNESS);
-
-   if (HALO_POWER >= 0.0)
-      vHALO_POWER = HALO_POWER;
-         else
-      vHALO_POWER = -HALO_POWER/10.0;
     
-    bool bIs_Interlaced = is_interlaced();
-
 }
 
 #pragma stage fragment
 layout(location = 0) noperspective in vec2 vTexCoord;
 layout(location = 1) flat in vec2 vHALO_SHARPNESS;
-layout(location = 2) flat in float vHALO_POWER;
+layout(location = 3) flat in float vHALO_SHARPNESS_PASSTROUGH;
+layout(location = 4) flat in float vHALO_POWER;
 
 layout(location = 0) out vec4 FragColor;
 
@@ -51,17 +75,24 @@ void main() {
          return;
    #endif
     
-    if (DO_HALO == 0.0 ) return;
+    if (DO_HALO + DOT_M_SHADOW_STR == 0.0 ) //no halo nor diorama
+        return;
     
     //Pass the right texture unchanged for tighter blurs:
-    if (HALO_SHARPNESS >= GLOW_SHARP_MAX) {
-        FragColor.rgb = pow(texture(Source, vTexCoord).rgb * vHALO_POWER,  vec3(HALO_GAMMA_OUT));
+    if (vHALO_SHARPNESS_PASSTROUGH >= GLOW_SHARP_MAX) {
+        vec3 pixel_haloed_passtrough = texture(Source, vTexCoord).rgb;
+
+        if (DO_DOT_MATRIX + DOT_M_SHADOW_STR < 1.0) // no diorama
+            pixel_haloed_passtrough = pow(pixel_haloed_passtrough * vHALO_POWER,  vec3(HALO_GAMMA_OUT));
+
+        FragColor.rgb = pixel_haloed_passtrough;
         return;
     }
     
-    //pixel_haloed = blur5_x(Source, vTexCoord, params.SourceSize.xy, vHALO_SHARPNESS, 0.0);
-    vec3 pixel_haloed = blur_px(Source, vTexCoord, vHALO_SHARPNESS) * vHALO_POWER;
-    pixel_haloed =  pow(pixel_haloed, vec3(HALO_GAMMA_OUT));
+    vec3 pixel_haloed = blur_px(Source, vTexCoord, vHALO_SHARPNESS);
+
+    if (DO_DOT_MATRIX + DOT_M_SHADOW_STR < 1.0) // no diorama
+        pixel_haloed =  pow(pixel_haloed * vHALO_POWER, vec3(HALO_GAMMA_OUT));
 
     
     FragColor.rgb = pixel_haloed;

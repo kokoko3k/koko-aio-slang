@@ -12,9 +12,22 @@ void main() {
     gl_Position = global.MVP * Position;
     vTexCoord = TexCoord;
 
+    float sharpness;
+    //diorama has priority over halo, and disables/overrides it.
+    if (DO_DOT_MATRIX + DOT_M_SHADOW_STR > 1.0) {
+
+        sharpness =  DOT_M_SHADOW_SHARPNESS; // <- override halo parameter with diorama one
+
+    } else {
+
+        sharpness = HALO_SHARPNESS;
+
+    }
+
+
     //Shift texel coord to optimize blurring.
     //will invert the shift in the second pass.
-        float m = map_range(HALO_SHARPNESS, 0.0, GLOW_SHARP_MAX, 0.0, 1.0);
+        float m = map_range(sharpness, 0.0, GLOW_SHARP_MAX, 0.0, 1.0);
         vTexCoord -= mix( params.SourceSize.zw*0.5, vec2(0.0), m);
     
     vHALO_UNGAIN_FACTOR = get_halo_ungain_factor();
@@ -38,13 +51,15 @@ void main() {
             return;
     #endif
 
-    if (DO_HALO == 0.0 ) return;
+    if (DO_HALO + DOT_M_SHADOW_STR == 0.0 ) //no halo nor diorama
+        return;
         
     vec3 pixel_haloed = texture(in_glow_pass, vTexCoord).rgb;
 
-    if (HALO_NO_PREGAIN == 1.0) pixel_haloed/=vHALO_UNGAIN_FACTOR;
-
-    pixel_haloed = pow(pixel_haloed, vec3(HALO_GAMMA));
+    if (DO_DOT_MATRIX + DOT_M_SHADOW_STR < 1.0)  {// no diorama
+        if (HALO_NO_PREGAIN == 1.0) pixel_haloed/=vHALO_UNGAIN_FACTOR;
+        pixel_haloed = pow(pixel_haloed, vec3(HALO_GAMMA));
+    }
 
     FragColor.rgb = pixel_haloed;
     

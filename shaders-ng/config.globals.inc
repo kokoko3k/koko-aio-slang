@@ -707,8 +707,8 @@
     #define DOT_M_RGB_SHARP	global.DOT_M_RGB_SHARP
 #endif
 
-#ifndef DOT_M_RGB_STR
-    #define DOT_M_RGB_STR	global.DOT_M_RGB_STR
+#ifndef DOT_M_SHADOW_SHARPNESS
+    #define DOT_M_SHADOW_SHARPNESS	global.DOT_M_SHADOW_SHARPNESS
 #endif
 
 #ifndef DOT_M_G_TRESH
