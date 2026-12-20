@@ -232,10 +232,10 @@ However nice effects may be obtained (eg: with vector games). <br>
 		while blur will "defocus" the whole image).
         Higher negative values will turn the glow into a blur.
         Please note that this always reverts to full blur (1.0) when using "Fake transparencies/blending" feature
-    Glow spread amount:
-        The higher, the more the bright colors will smoothly expand.
-        It emulates the natural antialiasing you see on CRTs on bright areas.
-        More pronunced as "Glow to blur bias" approaches 0.
+    Glow threshold:
+        Sets how bright a color must be to glow.
+    Glow Gain:
+        The glow intensity.
 
     Sharpness (horizontal, vertical):
         Modulates the sharpness of the image.

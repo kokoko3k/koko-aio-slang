@@ -169,12 +169,12 @@ layout(set = 0, binding = 6) uniform sampler2D Source;
 layout(set = 0, binding = 8) uniform sampler2D colortools_and_ntsc_passFeedback;
 layout(set = 0, binding = 9) uniform sampler2D colortools_and_ntsc_pass;
 
-vec3 glow_blur_bias(vec3 naked_color, vec2 co, vec3 pixel_glowed, float bias){
+vec3 glow_blur_bias(vec3 naked_color, vec3 pixel_glowed, float bias){
    //good with sx,sy=1.3; light gain 2.7, light sharpness 1.1
    vec3 glow_light = pixel_glowed - naked_color;
    glow_light = clamp(glow_light * IN_GLOW_SPREAD, 0.0, 1.0);
    glow_light = pow(glow_light, vec3(IN_GLOW_SPREAD_SHARPNESS));
-   vec3 proper_glow = glow_light  + naked_color;  
+   vec3 proper_glow = naked_color + glow_light; 
    return mix(proper_glow, pixel_glowed, max(0.0, bias));            
 }
 
@@ -339,7 +339,7 @@ void main() {
          else
             naked_pixel = texture(shift_and_bleed_pass, vTexCoord).rgb;
          
-         pixel_glowed = glow_blur_bias(naked_pixel, vTexCoord, pixel_glowed, in_glow_bias_faded);
+         pixel_glowed = glow_blur_bias(naked_pixel, pixel_glowed, in_glow_bias_faded);
       }
 
    pixel_glowed = pixel_glowed * vGlow_Gain;
