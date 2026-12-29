@@ -82,7 +82,7 @@ void main() {
     if (vHALO_SHARPNESS_PASSTROUGH >= GLOW_SHARP_MAX) {
         vec3 pixel_haloed_passtrough = texture(Source, vTexCoord).rgb;
 
-        if (DO_DOT_MATRIX + DOT_M_SHADOW_STR < 1.0) // no diorama
+        if (!diorama_needed()) // no diorama
             pixel_haloed_passtrough = pow(pixel_haloed_passtrough * vHALO_POWER,  vec3(HALO_GAMMA_OUT));
 
         FragColor.rgb = pixel_haloed_passtrough;
@@ -91,7 +91,7 @@ void main() {
     
     vec3 pixel_haloed = blur_px(Source, vTexCoord, vHALO_SHARPNESS);
 
-    if (DO_DOT_MATRIX + DOT_M_SHADOW_STR < 1.0) // no diorama
+    if (!diorama_needed()) // no diorama
         pixel_haloed =  pow(pixel_haloed * vHALO_POWER, vec3(HALO_GAMMA_OUT));
 
     

@@ -14,7 +14,7 @@ void main() {
 
     float sharpness;
     //diorama has priority over halo, and disables/overrides it.
-    if (DO_DOT_MATRIX + DOT_M_SHADOW_STR > 1.0) {
+    if (diorama_needed()) {
 
         sharpness =  DOT_M_SHADOW_SHARPNESS; // <- override halo parameter with diorama one
 
@@ -56,7 +56,7 @@ void main() {
         
     vec3 pixel_haloed = texture(in_glow_pass, vTexCoord).rgb;
 
-    if (DO_DOT_MATRIX + DOT_M_SHADOW_STR < 1.0)  {// no diorama
+    if (!diorama_needed())  {
         if (HALO_NO_PREGAIN == 1.0) pixel_haloed/=vHALO_UNGAIN_FACTOR;
         pixel_haloed = pow(pixel_haloed, vec3(HALO_GAMMA));
     }

@@ -2073,3 +2073,7 @@ vec3 adjust_feedback_mixer_by(vec3 x, float m) {
 float adjust_feedback_mixer_by(float x, float m) {
     return 1 - pow(1-x, 1.0/m);
 }
+
+bool diorama_needed() {
+    return DO_DOT_MATRIX + DOT_M_SHADOW_STR > 1.0;
+}

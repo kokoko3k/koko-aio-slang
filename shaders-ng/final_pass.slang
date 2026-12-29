@@ -1141,7 +1141,7 @@ vec3 fn_pixel_content(vec2 coords) {
         }
 
     //Halo
-        if (DO_HALO == 1.0 && (DO_DOT_MATRIX+DOT_M_SHADOW_STR <= 1.0) ) { //disable halo when diorama is needed.
+        if (DO_HALO == 1.0 && !diorama_needed() ) { //disable halo when diorama is needed.
             vec3 pixel_haloed = texture(halo_pass, coords).rgb;                
             pixel_out.rgb = pixel_out.rgb + pixel_haloed * mix( scanlines_gap_mask, 1.0, HALO_VS_SCAN);
         }
